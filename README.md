@@ -1,7 +1,7 @@
-# Statistical Analysis Toolkit — V2 student pilot
+# Statistical Analysis Toolkit — V2.1 student pilot
 
 ## Update the existing GitHub Pages site
-Extract this ZIP. Upload all six website files from the ZIP to the root of your existing `statistical-analysis-toolkit` repository, replacing the V1 files: `index.html`, `app.js`, `stats.js`, `samples.js`, `style.css`, `jszip.min.js`. README and validation notes are optional. Commit to `main`. Keep the existing Pages configuration (main branch, root). Open https://redrubberball.github.io/statistical-analysis-toolkit/ and hard-refresh (Ctrl+F5 on Windows). The footer should read V2 pilot. Nothing is published by downloading this ZIP.
+Extract this ZIP. Upload all six website files from the ZIP to the root of your existing `statistical-analysis-toolkit` repository, replacing the existing files: `index.html`, `app.js`, `stats.js`, `samples.js`, `style.css`, `jszip.min.js`. README and validation notes are optional. Commit to `main`. Keep the existing Pages configuration (main branch, root). Open https://redrubberball.github.io/statistical-analysis-toolkit/ and hard-refresh (Ctrl+F5 on Windows). The footer should read V2.1 pilot. Nothing is published by downloading this ZIP.
 
 ## Student workflow
 Upload Excel or CSV, review Quick Overview / missing data / variable types, select an analysis, choose variables and press Create Analysis, Calculate Confidence Interval, or Run Hypothesis Test. Essential results and data used are visible; supporting details and optional features are collapsed. Changed statistical inputs invalidate the prior result and its exports. PNG export is automatic, white background, and up to 3x resolution (limited for very large images). Interpretation help is guidance, not a generated conclusion.
@@ -23,3 +23,6 @@ Use the existing public URL. For an optional embed:
 <iframe title="Statistical Analysis Toolkit" src="https://redrubberball.github.io/statistical-analysis-toolkit/" width="100%" height="1000" style="border:0;" allow="clipboard-write" loading="lazy"></iframe>
 <p><a href="https://redrubberball.github.io/statistical-analysis-toolkit/" target="_blank" rel="noopener">Open the full toolkit in a new tab</a></p>
 ```
+
+## V2.1 update
+Shared compact output controls, basic graph/table customization, a dedicated correlation label outside the plot, results-first layout, sample dropdown, method-specific help, and direct tool URLs. Full manual axes, gradients, full step-by-step hypothesis navigation, and some advanced controls are not complete. Titanic and Ames remain source-download links. See validation notes.

@@ -1,8 +1,8 @@
-# V2 validation record
+# V2.1 validation record
 
-- Node syntax check: passed.
-- Existing numerical regression suite: 30 inference cases, 169 numerical comparisons with SciPy, passed.
-- Chromium in-memory browser smoke test using actual Heart Disease XLSX: 303 rows, 14 variables, two blank-containing variables; overview, empty initial results, explicit compute, stale result invalidation, qualitative success checkboxes and preview, dataset chooser cancellation, category navigation, PNG blob generation, three bundled sample imports.
-- Browser smoke tests generated outputs for qualitative distribution, quantitative distribution, comparative quantitative, qualitative comparison, scatterplot, grouped scatterplot, all five confidence interval methods, and all seven hypothesis test methods. No JavaScript page errors during those tests. These checks establish basic execution, not complete numerical validation of every graph or workflow.
-- Browser navigation to local files was restricted by the execution environment, so the browser test injected the actual source into an in-memory page. Actual GitHub Pages hosting, Canvas embedding, clipboard, downloaded-file saving, ZIP download, mobile layout, time series, alternative graph options and comprehensive edge cases remain unverified. Do not describe these as fully checked.
-- Dataset preview and overview tested with instructor-provided Heart Disease workbook privately; this workbook is not included in the public release.
+Current-turn checks:
+- Node syntax check passed.
+- Unchanged inference numerical suite: 30 cases, 169 SciPy comparisons passed.
+- Chromium in-memory test with bundled Palmer Penguins: 344 records, flipper length versus body mass complete-pair n=342, r=0.871; dedicated label outside plotting area; initial setup collapsed after computation; graph color change; table header color change; PNG blob generated (208838 bytes); no page errors in that test.
+
+Limitations: this is a partial V2.1 pilot implementation, not all 225 proposed revisions. The previous V2 validation does not establish that every redesigned workflow works in V2.1. Test each tool on the live site before assigning it. Actual GitHub Pages hosting, Canvas links/embeds, clipboard permissions, real downloads, mobile layout, direct routing, comprehensive appearance customization and all statistical edge cases remain to be tested. Advanced axes, gradients, per-graph styling and six-step navigation are incomplete; Titanic and Ames are source-download links. Private datasets are not bundled.
