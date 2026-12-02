@@ -1,8 +1,15 @@
-# V2.1 validation record
+# V2.2 validation — student pilot
 
-Current-turn checks:
-- Node syntax check passed.
-- Unchanged inference numerical suite: 30 cases, 169 SciPy comparisons passed.
-- Chromium in-memory test with bundled Palmer Penguins: 344 records, flipper length versus body mass complete-pair n=342, r=0.871; dedicated label outside plotting area; initial setup collapsed after computation; graph color change; table header color change; PNG blob generated (208838 bytes); no page errors in that test.
+## Executed checks in this build
+- JavaScript syntax checks (app.js and samples.js).
+- Unchanged statistical engine: 30 inference cases, 169 numerical comparisons against SciPy.
+- Local Chromium browser smoke checks using Palmer Penguins: all seven hypothesis test methods executed without page errors; claim-location answer check did not reveal hypotheses; explicit reveal displayed hypotheses.
+- One-mean hypothesis test: Next buttons through setup, conditions and test statistic; calculation; evidence approach switching; decision selection; review wording and conclusion save.
+- Regular and grouped scatterplots: actual computed r labels, regular r = 0.871 for flipper length vs body mass (342 complete pairs); group r values Adelie 0.468, Chinstrap 0.642, Gentoo 0.703. The label is part of the SVG outside plotting area. Regular scatterplot PNG blob generated locally (208838 bytes in smoke test).
+- Horizontal bar graph: customized x and y labels, graph color; table header color and count-column removal; boxplot horizontal/vertical and outline style; comparative histogram overlay; no browser page errors in these tests.
+- Titanic teaching workbook converted to CSV and loaded from sample menu: 891 records. Teaching workbook's cached derived columns retained. Known qualitative codes are classified explicitly.
 
-Limitations: this is a partial V2.1 pilot implementation, not all 225 proposed revisions. The previous V2 validation does not establish that every redesigned workflow works in V2.1. Test each tool on the live site before assigning it. Actual GitHub Pages hosting, Canvas links/embeds, clipboard permissions, real downloads, mobile layout, direct routing, comprehensive appearance customization and all statistical edge cases remain to be tested. Advanced axes, gradients, per-graph styling and six-step navigation are incomplete; Titanic and Ames are source-download links. Private datasets are not bundled.
+## Limits / remaining work
+This is a partial V2.2 pilot. All seven HT methods use three guided setup stages and results-stage navigation with a Review All tab; detailed validation of all paths, raw/manual input variants, assumption checks, and exports is not exhaustive. Review wording is editable, not automatically judged for correctness. Existing ZIP export selection remains Beta; selectable combined report previews/presets are not fully implemented. Graph customization includes basic colors, titles, axes labels, boxplot type/orientation/shading, and comparative histogram layouts; complete manual axis bounds/ticks, gradients, all individual group styles, and preservation of every customization through a regenerated graph are unfinished. Scatterplot grouping is optional; full regression line selection and advanced grouped customization are incomplete. Table customization includes column visibility and existing layout/style controls; not all method-specific optional statistics are implemented. The variable snapshot is implemented for quantitative success definitions, not every inference setup. Some graph types and advanced settings remain Beta. Actual hosted-site, Canvas embed, clipboard, downloads, responsive layouts and direct routing still require testing. No deployment was performed.
+
+Titanic uses the instructor-provided teaching workbook, whose Read Me attributes the original data to the Kaggle Titanic training set. Redistribution terms for that exact source copy have not been independently established; confirm permission before public distribution. The R titanic package is CC0 but byte-for-byte equivalence to the teaching workbook was not established. Ames Housing is not bundled because external download failed and the actual course CSV was not found; the sample dropdown retains a source-download/import option. No private group datasets are bundled.
