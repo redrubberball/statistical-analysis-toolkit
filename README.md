@@ -1,41 +1,25 @@
-# Statistical Analysis Toolkit — V1 pilot
+# Statistical Analysis Toolkit — V2 student pilot
 
-A static, browser-based statistics workspace. No server or API key is required. The JavaScript, styles, and ZIP library are bundled locally. The existing Statistics Lab is independent and does not need to be changed.
+## Update the existing GitHub Pages site
+Extract this ZIP. Upload all six website files from the ZIP to the root of your existing `statistical-analysis-toolkit` repository, replacing the V1 files: `index.html`, `app.js`, `stats.js`, `samples.js`, `style.css`, `jszip.min.js`. README and validation notes are optional. Commit to `main`. Keep the existing Pages configuration (main branch, root). Open https://redrubberball.github.io/statistical-analysis-toolkit/ and hard-refresh (Ctrl+F5 on Windows). The footer should read V2 pilot. Nothing is published by downloading this ZIP.
 
-## Publish on GitHub Pages
+## Student workflow
+Upload Excel or CSV, review Quick Overview / missing data / variable types, select an analysis, choose variables and press Create Analysis, Calculate Confidence Interval, or Run Hypothesis Test. Essential results and data used are visible; supporting details and optional features are collapsed. Changed statistical inputs invalidate the prior result and its exports. PNG export is automatic, white background, and up to 3x resolution (limited for very large images). Interpretation help is guidance, not a generated conclusion.
 
-1. Create a new GitHub repository named `statistical-analysis-toolkit` (public for ordinary free GitHub Pages hosting).
-2. Extract the release ZIP. Upload the files **inside** the extracted folder to the repository root. Ensure `index.html`, `app.js`, `stats.js`, `style.css`, `samples.js` and `jszip.min.js` are alongside one another.
-3. In Settings → Pages, choose Deploy from a branch, `main`, `/ (root)`, and Save.
-4. Open the Pages address displayed by GitHub after deployment. It will normally look like `https://YOUR-USERNAME.github.io/statistical-analysis-toolkit/`.
-5. Test the site before sharing with students. Nothing is deployed by downloading this package.
+## Sample data and credits
+- Orange Blossom College Bike Share Pilot: fictional instructor-supplied teaching dataset (96 observations).
+- Iris (150 observations): Fisher, R. A. (1936), Iris, UCI Machine Learning Repository, https://archive.ics.uci.edu/dataset/53/iris, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Repackaged from scikit-learn, with species names and column names formatted for teaching.
+- Palmer Penguins (344 observations): Horst, A. M., Hill, A. P., & Gorman, K. B. (2020), palmerpenguins, https://allisonhorst.github.io/palmerpenguins/, CC0. Repackaged from the plotnine teaching dataset as CSV with missing values blank.
+- Titanic and Ames Housing appear as links for download/import, not bundled copies. Titanic redistribution permission for the Kaggle teaching file has not been established; Ames redistribution was not verified in this release. No private group datasets are bundled.
 
-## Canvas embedding
+## Validation and limits
+This is a student pilot, not an exhaustively certified statistical package. See VALIDATION.md. Conventional textbook inference methods require researcher assessment of assumptions. Beta tools are not fully checked. Review variable types (numeric codes may represent qualitative variables). Blank cells are missing; nonblank missing codes require review. Excel support covers ordinary XLSX worksheets and cached values, not legacy XLS, formula recalculation or automatic date serial conversion. For time data, use ISO dates or four-digit years; time series remains Beta. Data stays in browser memory, and is not uploaded or saved automatically. Do not commit student data to a public repository.
 
-Replace YOUR-USERNAME with your actual GitHub username, then paste into the Canvas HTML editor:
+Test the actual hosted site, Canvas iframe and student browser clipboard/downloads before distributing the link. Copy may be restricted by browser permissions; use Download PNG. Advanced customization and dataset documentation are basic; derived variables, saved sessions, full worksheet exports, and all proposed advanced graph features are not complete.
 
+## Canvas
+Use the existing public URL. For an optional embed:
 ```html
-<iframe title="Statistical Analysis Toolkit" src="https://YOUR-USERNAME.github.io/statistical-analysis-toolkit/" width="100%" height="1000" style="border:0;" allow="clipboard-write" loading="lazy"></iframe>
-<p><a href="https://YOUR-USERNAME.github.io/statistical-analysis-toolkit/" target="_blank" rel="noopener">Open the full toolkit in a new tab</a></p>
+<iframe title="Statistical Analysis Toolkit" src="https://redrubberball.github.io/statistical-analysis-toolkit/" width="100%" height="1000" style="border:0;" allow="clipboard-write" loading="lazy"></iframe>
+<p><a href="https://redrubberball.github.io/statistical-analysis-toolkit/" target="_blank" rel="noopener">Open the full toolkit in a new tab</a></p>
 ```
-
-For a direct tool, append `?tool=quantitative&embed=1` (replace the tool identifier as appropriate). Available identifiers:
-
-- categorical, quantitative, compare, cross, scatter, grouped-scatter, time
-- ci-prop, ci-mean, ci-props, ci-means, ci-paired
-- ht-prop, ht-mean, ht-props, ht-means, ht-paired, ht-chi, ht-corr
-
-## Working scope
-
-CSV/TSV and basic XLSX import (worksheet selection), editable variable types and display names, one analysis filter, basic dataset documentation and preview; descriptive graph families, conditional/joint tables, time aggregation, five confidence interval methods and seven hypothesis test methods. Independent means supports pooled, Welch and conservative df. Tests include hypothesis setup, optional claim/direction/decision checks, and P-value or critical-value evidence. Numerical tables and PNGs are designed around the statistical appendix; images are white regardless of interface theme and carry the approved Created with signature. ZIP exports collect selected components. Optional interpretation guides are collapsed. System/light/dark themes and primary accent preferences persist locally if storage is available.
-
-## Pilot limits and checks before student use
-
-- Excel import reads ordinary XLSX XML and cached values; it does not calculate formulas or guarantee conversion of Excel date serials, custom cell formats, legacy XLS, or encrypted files. For dates use ISO date text or four-digit years in CSV. Test actual workbooks.
-- Missing blanks are excluded per analysis. Other missing codes require review; no automatic imputation or outlier removal.
-- Uploaded data remains in browser memory; no dataset is persisted automatically. Do not commit student datasets to a public repository.
-- The bundled Titanic teaching subset is from the instructor's teaching file (source: Kaggle Titanic competition); check redistribution permission before public deployment. The fictional Orange Blossom bike dataset is instructor-supplied. To omit Titanic, remove its object from `window.SAMPLES` in samples.js, or use the included public-safe package with only the fictional sample. No group project datasets are included.
-- Advanced graph customization, saved sessions, derived variables, additional sample datasets, full dataset/variable worksheet export, back-to-back stems, fully combined layouts, advanced time-series panels, and advanced graph types are not complete. Current customization is limited; do not assume all design mockups have been implemented.
-- Inference uses conventional textbook models, not robust or exact alternatives. Researcher checks remain necessary. The numerical engine was compared with SciPy on selected cases; this is not exhaustive statistical certification.
-- Test actual GitHub hosting, Canvas iframe, image clipboard, download and ZIP saving on student browsers. Clipboard may be blocked; use Download PNG or open the full toolkit. Large dataset performance and mobile accessibility are not exhaustively tested.
-- `verify_stats.py` is an optional developer test (Python/SciPy/Node), not required by the website.
