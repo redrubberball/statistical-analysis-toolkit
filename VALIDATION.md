@@ -1,15 +1,17 @@
-# V2.2 validation — student pilot
+# V2.3 validation — December 2, 2026
 
-## Executed checks in this build
-- JavaScript syntax checks (app.js and samples.js).
-- Unchanged statistical engine: 30 inference cases, 169 numerical comparisons against SciPy.
-- Local Chromium browser smoke checks using Palmer Penguins: all seven hypothesis test methods executed without page errors; claim-location answer check did not reveal hypotheses; explicit reveal displayed hypotheses.
-- One-mean hypothesis test: Next buttons through setup, conditions and test statistic; calculation; evidence approach switching; decision selection; review wording and conclusion save.
-- Regular and grouped scatterplots: actual computed r labels, regular r = 0.871 for flipper length vs body mass (342 complete pairs); group r values Adelie 0.468, Chinstrap 0.642, Gentoo 0.703. The label is part of the SVG outside plotting area. Regular scatterplot PNG blob generated locally (208838 bytes in smoke test).
-- Horizontal bar graph: customized x and y labels, graph color; table header color and count-column removal; boxplot horizontal/vertical and outline style; comparative histogram overlay; no browser page errors in these tests.
-- Titanic teaching workbook converted to CSV and loaded from sample menu: 891 records. Teaching workbook's cached derived columns retained. Known qualitative codes are classified explicitly.
+## Checks executed on this package
+- JavaScript syntax: app.js passes Node syntax check.
+- Statistical regression suite: 30 inference cases and 169 numerical comparisons against SciPy passed.
+- Chromium smoke tests: all seven hypothesis test methods and five confidence interval methods executed using Palmer Penguins. No page errors in these tests.
+- Searchable top navigation, direct boxplot shortcut, dataset handoff, irrelevant bin control hidden and default outlier summary visible.
+- Scatterplot: correlation annotation present before Apply Changes; after applying independent display settings, r hidden and equation visible. Grouped r values displayed (Adelie 0.468, Chinstrap 0.642, Gentoo 0.703).
+- Table customization cancel path exercised.
+- Hypothesis reveal is independent of claim-location checking. Critical-value evidence view displays nonrejection-region label. Conclusion helper accepts selected cell and provides feedback after Check.
+- Each CI method shows optional interpretation guidance.
+- Titanic teaching dataset loads 891 observations.
 
-## Limits / remaining work
-This is a partial V2.2 pilot. All seven HT methods use three guided setup stages and results-stage navigation with a Review All tab; detailed validation of all paths, raw/manual input variants, assumption checks, and exports is not exhaustive. Review wording is editable, not automatically judged for correctness. Existing ZIP export selection remains Beta; selectable combined report previews/presets are not fully implemented. Graph customization includes basic colors, titles, axes labels, boxplot type/orientation/shading, and comparative histogram layouts; complete manual axis bounds/ticks, gradients, all individual group styles, and preservation of every customization through a regenerated graph are unfinished. Scatterplot grouping is optional; full regression line selection and advanced grouped customization are incomplete. Table customization includes column visibility and existing layout/style controls; not all method-specific optional statistics are implemented. The variable snapshot is implemented for quantitative success definitions, not every inference setup. Some graph types and advanced settings remain Beta. Actual hosted-site, Canvas embed, clipboard, downloads, responsive layouts and direct routing still require testing. No deployment was performed.
+## Limitations and release checks
+This is a tested pilot, not exhaustive validation. Numerical engine is unchanged. Browser tests exercise representative workflows, not every possible interaction. Full responsive/mobile, actual GitHub Pages, Canvas iframe, clipboard, all PNG/ZIP exports and direct URLs have not been retested in this revision. Table row selection is implemented but not exhaustively checked across outputs. Customization is still basic: full gradients, axis bounds/tick controls, all pie and grouped styling choices, preserving every style across regenerations, and complete combined report presets are unfinished. Reset defaults currently applies immediately; ordinary customization uses Apply Changes. Numerical condition details are still primarily displayed with results; not every method has a pre-calculation automatic preview or full manual checklist. The setup snapshot is not universal. Warnings are basic. Review/export uses existing component exports and optional ZIP rather than a fully redesigned combined report builder. Some advanced tools remain Beta. No deployment performed.
 
-Titanic uses the instructor-provided teaching workbook, whose Read Me attributes the original data to the Kaggle Titanic training set. Redistribution terms for that exact source copy have not been independently established; confirm permission before public distribution. The R titanic package is CC0 but byte-for-byte equivalence to the teaching workbook was not established. Ames Housing is not bundled because external download failed and the actual course CSV was not found; the sample dropdown retains a source-download/import option. No private group datasets are bundled.
+Titanic is the instructor-provided teaching workbook; original source attributed to Kaggle Titanic training data. Confirm public redistribution permission before committing it. Ames Housing remains source-download/import only: the actual course CSV was unavailable and external retrieval previously failed. No private student group data is bundled. 
