@@ -26,3 +26,10 @@ Use the existing public URL. For an optional embed:
 
 ## V2.3 update
 Searchable top tool menu and direct graph shortcuts, graph-specific setup controls, explicit Apply Changes for customization, table row/column selection, independent scatterplot annotations, visible outlier summaries, compact success-definition snapshot, grouping warnings, combined evidence/decision screen, clickable optional conclusion guidance, and confidence interval interpretation guidance. See VALIDATION.md for scope and limitations. The live website is unchanged until you upload the files.
+
+## V2.4 pilot update
+Upload all root website files and the `workspace/` folder (containing `index.html`) to the existing repository. Keep the existing Pages configuration. Quick Analysis remains at the root; Research Workspace is at `workspace/`. Hard refresh after deployment.
+
+New: dataset recoding (including category labels), numerical ranges, arithmetic variables, row filters, missing-code replacement, derived-variable deletion, undo/restore, CSV export; standalone summary statistics with up to two grouping variables; correlation interpretation reference and checks; compact vector Stat Toolkit watermark; workspace variable profiles, saved analysis snapshots and downloadable JSON sessions. The existing rename/type and documentation controls remain. Transfers use temporary same-tab session storage, subject to browser quota and restrictions. Session files contain data; do not publish them. Saved analyses are snapshots, not editable live analyses. Existing statistical engine unchanged.
+
+Pilot limitations: visual interpretation examples and checks for all analysis types, richer data dictionary, decision guide, combined appendix exports, multi-variable summary selection and editing derived formulas are not complete. Test hosted navigation, clipboard and PNG exports before student use.
